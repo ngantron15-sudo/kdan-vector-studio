@@ -183,8 +183,18 @@
 
   async function fetchVaultJson(tabName, cacheBustTag) {
     const file = getVaultFilename(tabName);
-    const q = cacheBustTag ? ("?v=" + encodeURIComponent(cacheBustTag) + "&t=" + Date.now()) : ("?t=" + Date.now());
-    const resp = await fetch(file + q, { cache: "no-store" });
+    let effSig = cacheBustTag || "";
+    if (!effSig) {
+      try {
+        const vr = await fetch("./version.json?t=" + Date.now(), { cache: "no-store" });
+        if (vr.ok) {
+          const vj = await vr.json();
+          if (vj && vj.buildSig) effSig = String(vj.buildSig);
+        }
+      } catch (_) {}
+    }
+    const q = effSig ? ("?v=" + encodeURIComponent(effSig)) : ("?t=" + Date.now());
+    const resp = await fetch(file + q, { cache: effSig ? "default" : "no-store" });
     if (!resp.ok) throw new Error("HTTP " + resp.status + " khi tải két bảo mật.");
     return await resp.json();
   }
