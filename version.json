@@ -1,11 +1,10 @@
 {
-  "buildSig": "852596a390a134d2",
+  "buildSig": "3f56900328314b4a",
   "uiVersion": "V9.3+Maket-Cloud-24x7",
   "modes": [
     "vector_v93",
     "tab_maket_onion_skin_31fonts"
   ],
-  "updatedAt": "2026-12-15T12:06:15+0700",
-  "mailRelayUrl": "https://istanbul-declare-backgrounds-michel.trycloudflare.com",
-  "relayUpdatedAt": "2026-12-16T10:32:44+0700"
+  "updatedAt": "2026-12-18T10:20:54+0700",
+  "mailRelayUrl": "https://istanbul-declare-backgrounds-michel.trycloudflare.com"
 }
